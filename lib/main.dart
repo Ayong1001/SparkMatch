@@ -20,11 +20,20 @@
 //         home: HomeScreen());
 //   }
 // }
+import 'package:dating_app/data/providers/user_provider.dart';
 import 'package:dating_app/presentation/screens/home_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const SparkMatchApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => UserProvider()),
+      ],
+      child: const SparkMatchApp(),
+    ),
+  );
 }
 
 class SparkMatchApp extends StatelessWidget {
